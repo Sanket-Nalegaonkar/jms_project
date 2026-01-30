@@ -1,0 +1,218 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(-45deg, #faf3ff, #eef7ff, #fff7e6);
+    background-size: 400% 400%;
+    animation: bgShift 10s ease infinite;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Main Card Container */
+  .order-wrapper {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    animation: fadeIn .6s ease-out;
+    margin-top: 50px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Title */
+  .order-title {
+    font-weight: 800;
+    font-size: 2rem;
+    background: linear-gradient(90deg, #8a42c1, #d4a017);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Table */
+  .table-custom {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .table-custom thead {
+    background: linear-gradient(135deg, #8a42c1, #d4a017);
+    color: white;
+    letter-spacing: 0.5px;
+  }
+
+  .table-custom tbody tr {
+    background: rgba(255,255,255,0.85);
+    transition: 0.2s ease-in-out;
+  }
+
+  .table-custom tbody tr:hover {
+    transform: scale(1.01);
+    background: #fff;
+    box-shadow: 0px 5px 12px rgba(0,0,0,0.1);
+  }
+
+  /* Better status badges */
+  .badge {
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  /* Collapse Box */
+  .collapse-box {
+    background: #ffffff;
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    animation: slideFade 0.3s ease-out;
+  }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .list-group-item {
+    border: none;
+    border-bottom: 1px solid #eee;
+    padding: 14px;
+  }
+
+  .list-group-item:last-child {
+    border-bottom: none;
+  }
+
+  .order-total-row {
+    background: #fff7d8 !important;
+    font-weight: 700;
+    border-radius: 10px;
+  }
+
+  .btn-view {
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+</style>
+
+<div class="container">
+  <div class="order-wrapper">
+
+    <h3 class="order-title mb-4">My Order History</h3>
+
+    {% if orders %}
+    <div class="table-responsive">
+      <table class="table table-bordered table-custom align-middle">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for order in orders %}
+          <tr>
+
+            <td>#{{ order.id }}</td>
+            <td>{{ order.placed_at|date:"d M Y H:i" }}</td>
+            <td class="fw-semibold text-success">₹ {{ order.total_amount }}</td>
+
+            <td>
+              {% with s=order.status %}
+                {% if s %}
+                  {% if s == 'Pending' %}
+                    <span class="badge bg-warning text-dark">{{ order.get_status_display }}</span>
+                  {% elif s == 'Processing' %}
+                    <span class="badge bg-info text-dark">{{ order.get_status_display }}</span>
+                  {% elif s == 'Dispatched' %}
+                    <span class="badge bg-primary">{{ order.get_status_display }}</span>
+                  {% elif s == 'Delivered' %}
+                    <span class="badge bg-success">{{ order.get_status_display }}</span>
+                  {% elif s == 'Cancelled' %}
+                    <span class="badge bg-danger">{{ order.get_status_display }}</span>
+                  {% else %}
+                    <span class="badge bg-secondary">{{ order.get_status_display }}</span>
+                  {% endif %}
+                {% else %}
+                  <span class="text-muted">No Status</span>
+                {% endif %}
+              {% endwith %}
+            </td>
+
+            <!-- COLLAPSE SECTION -->
+            <td>
+              <button
+                class="btn btn-sm btn-outline-secondary btn-view"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#order{{ order.id }}">
+                View Items
+              </button>
+
+              <div class="collapse mt-2" id="order{{ order.id }}">
+                <div class="collapse-box">
+
+                  <ul class="list-group">
+
+                    <!-- Header -->
+                    <li class="list-group-item d-flex fw-bold bg-light align-items-center">
+                      <div class="col-6">Product</div>
+                      <div class="col-2 text-end">Qty</div>
+                      <div class="col-4 text-end">Price</div>
+                    </li>
+
+                    {% for item in order.order_items.all %}
+                    <li class="list-group-item d-flex align-items-center">
+                      <div class="col-6">{{ item.product.name }}</div>
+                      <div class="col-2 text-end">{{ item.qty }}</div>
+                      <div class="col-4 text-end">₹ {{ item.price }}</div>
+                    </li>
+                    {% endfor %}
+
+                    <!-- Order Total -->
+                    <li class="list-group-item d-flex justify-content-between order-total-row">
+                      <span>Order Total:</span>
+                      <span>₹ {{ order.total_amount }}</span>
+                    </li>
+
+                  </ul>
+
+                </div>
+              </div>
+
+            </td>
+
+          </tr>
+          {% endfor %}
+        </tbody>
+
+      </table>
+    </div>
+
+    {% else %}
+      <p class="text-muted">You have no orders yet.</p>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}

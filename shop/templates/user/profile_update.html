@@ -1,0 +1,210 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #fff0d9, #efe4ff, #e9f8ff, #ffeee0);
+    background-size: 400% 400%;
+    animation: gradientFlow 12s ease infinite;
+  }
+
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ================= CARD ================= */
+  .profile-card {
+    max-width: 650px;
+    margin: 60px auto;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    animation: slideUp 0.7s ease-out;
+    border: 1px solid rgba(255,255,255,0.6);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ================= HEADER (Shorter + Rounded Bottom) ================= */
+  .profile-header {
+    background: linear-gradient(135deg, #d4a017, #7d4cc9, #0dcaf0);
+    padding: 22px 15px; /* reduced height */
+    text-align: center;
+    color: #fff;
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+  }
+
+  .profile-header h4 {
+    font-weight: 800;
+    margin-bottom: 3px;
+    font-size: 1.45rem;
+  }
+
+  .profile-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.85rem;
+  }
+
+  /* ================= FORM ================= */
+  .profile-form {
+    padding: 32px;
+  }
+
+  .form-row {
+    margin-bottom: 22px;
+    position: relative;
+  }
+
+  .form-control {
+    padding: 12px 14px 10px 42px;
+    border-radius: 10px;
+    border: 1px solid #cfcad8;
+    background: rgba(255,255,255,0.85);
+    transition: 0.3s ease;
+    width: 100%;
+  }
+
+  .form-control:focus {
+    border-color: #8a42c1;
+    box-shadow: 0 0 8px rgba(138,66,193,0.35);
+    background: #fff;
+  }
+
+  /* Floating Labels */
+  .float-label {
+    position: absolute;
+    top: 50%;
+    left: 42px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #6e6e6e;
+    pointer-events: none;
+    transition: .25s ease;
+    background: transparent;
+  }
+
+  .form-control:focus + .float-label,
+  .form-control:not(:placeholder-shown) + .float-label {
+    top: -8px;
+    left: 12px;
+    font-size: 12px;
+    background: #fff;
+    padding: 0 6px;
+    color: #8a42c1;
+  }
+
+  /* Icons */
+  .input-icon {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #8a42c1;
+  }
+
+  /* ================= BUTTON ================= */
+  .btn-save {
+    background: linear-gradient(135deg, #d4a017, #8a42c1);
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 700;
+    color: #fff;
+    transition: 0.3s ease;
+    margin-top: 10px;
+  }
+
+  .btn-save:hover {
+    background: linear-gradient(135deg, #bb8a18, #6f24c7);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.18);
+  }
+
+  /* Mobile */
+  @media (max-width: 576px) {
+    .profile-form { padding: 22px; }
+  }
+</style>
+
+
+
+<!-- ================= PROFILE CARD ================= -->
+<div class="profile-card">
+
+  <!-- Header -->
+  <div class="profile-header">
+    <h4>Edit Profile</h4>
+    <p>Update your personal information</p>
+  </div>
+
+  <div class="profile-form">
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+
+      <!-- Username -->
+      <div class="form-row">
+        <i class="bi bi-person input-icon"></i>
+        {{ form.username }}
+        <label class="float-label">Username</label>
+      </div>
+
+      <!-- Email -->
+      <div class="form-row">
+        <i class="bi bi-envelope input-icon"></i>
+        {{ form.email }}
+        <label class="float-label">Email</label>
+      </div>
+
+      <!-- Mobile -->
+      <div class="form-row">
+        <i class="bi bi-phone input-icon"></i>
+        {{ form.mobile }}
+        <label class="float-label">Mobile Number</label>
+      </div>
+
+      <!-- Pincode -->
+      <div class="form-row">
+        <i class="bi bi-geo-alt input-icon"></i>
+        {{ form.pincode }}
+        <label class="float-label">Pincode</label>
+      </div>
+
+      <!-- Address -->
+      <div class="form-row">
+        <i class="bi bi-house input-icon"></i>
+        {{ form.address }}
+        <label class="float-label">Address</label>
+      </div>
+
+      <!-- Save Button -->
+      <button type="submit" class="btn-save">
+        <i class="bi bi-check-circle me-1"></i> Save Changes
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

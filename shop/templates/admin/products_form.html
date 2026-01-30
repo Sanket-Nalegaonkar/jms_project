@@ -1,0 +1,8 @@
+{% extends 'admin/base_admin.html' %} {% block content %}
+<h2>{{ action }} Product</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %} {{ form.as_p }}
+  <button class="btn btn-success" type="submit">{{ action }}</button>
+  <a class="btn btn-secondary" href="{% url 'shop:admin_products' %}">Cancel</a>
+</form>
+{% endblock %}

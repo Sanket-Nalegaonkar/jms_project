@@ -1,0 +1,202 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+    }
+
+    /* Gradient background animation */
+    .about-bg {
+        background: linear-gradient(-45deg, #fff2d8, #f3e8ff, #def5ff, #ffe8c2);
+        background-size: 400% 400%;
+        animation: bgShift 10s ease infinite;
+        padding: 50px 0;
+    }
+
+    @keyframes bgShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Main About Card */
+    .about-card {
+        background: #ffffffd9;
+        backdrop-filter: blur(10px);
+        border-radius: 22px;
+        padding: 45px 40px;
+        margin: auto;
+        max-width: 950px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+        animation: fadeIn .65s ease-out;
+        border: 1px solid rgba(255, 215, 130, 0.25);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .title {
+        font-size: 2.8rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, #6f42c1, #d4a017, #b8860b);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: 1.15rem;
+        color: #444;
+        margin-bottom: 35px;
+        font-weight: 500;
+        letter-spacing: .4px;
+    }
+
+    .about-section {
+        margin-bottom: 35px;
+    }
+
+    .about-section h4 {
+        font-weight: 700;
+        color: #6f42c1;
+        margin-bottom: 12px;
+        font-size: 1.35rem;
+    }
+
+    .about-section p {
+        color: #444;
+        line-height: 1.75;
+        font-size: 1rem;
+    }
+
+    /* Icon Boxes */
+    .icon-box {
+        text-align: center;
+        padding: 30px 20px;
+        border-radius: 18px;
+        background: #ffffffec;
+        border: 1px solid rgba(212, 160, 23, 0.25);
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+        transition: .3s ease;
+    }
+
+    .icon-box:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18);
+    }
+
+    .icon-box i {
+        font-size: 2.7rem;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #6f42c1, #d4a017);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .icon-box h5 {
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .icon-box p {
+        font-size: 0.95rem;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .title { font-size: 2.2rem; }
+        .about-card { padding: 28px; }
+    }
+</style>
+
+<div class="about-bg">
+    <div class="container">
+        <div class="about-card">
+
+<!-- Title -->
+<h1 class="title">About Us</h1>
+<p class="subtitle">SP Trends – Your Style, Your Story</p>
+
+<!-- Who we are -->
+<div class="about-section">
+    <h4>Who We Are</h4>
+    <p>
+        Welcome to <strong>SP Trends</strong>, your one-stop online destination for stylish jewellery,
+        trending lifestyle products, and premium boys’ fashion essentials. We believe that style is a
+        personal expression, and every product you choose tells your unique story.
+    </p>
+</div>
+
+<!-- Our Story -->
+<div class="about-section">
+    <h4>Our Story</h4>
+    <p>
+        Founded with a passion for fashion and trends, SP Trends was created to bring carefully curated
+        collections that balance quality, affordability, and modern design. From elegant jewellery to
+        lifestyle accessories and boys’ fashion, every product reflects confidence and individuality.
+    </p>
+</div>
+
+<!-- Why Choose Us -->
+<div class="about-section">
+    <h4>Why Choose SP Trends?</h4>
+    <p>
+        We focus on delivering products that meet high standards of style and durability. Our collections
+        are continuously updated to match the latest market trends while keeping customer satisfaction
+        at the heart of everything we do.
+    </p>
+</div>
+
+<!-- Icons Row -->
+<div class="row mt-4 g-4">
+    <div class="col-md-4">
+        <div class="icon-box">
+            <i class="bi bi-shield-check"></i>
+            <h5>Trusted Quality</h5>
+            <p>Carefully selected products that combine durability with modern style.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="icon-box">
+            <i class="bi bi-gem"></i>
+            <h5>Trend-Focused Collections</h5>
+            <p>Jewellery, fashion, and lifestyle products inspired by the latest trends.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="icon-box">
+            <i class="bi bi-truck"></i>
+            <h5>Easy & Reliable Shopping</h5>
+            <p>A smooth, secure, and enjoyable online shopping experience.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Final Message -->
+<div class="about-section mt-4">
+    <h4>Our Promise</h4>
+    <p>
+        At <strong>SP Trends</strong>, we don’t just sell products — we help you create your style story.
+        Our promise is simple: quality products, modern designs, and a shopping experience you can trust.
+    </p>
+</div>
+
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

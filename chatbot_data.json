@@ -1,0 +1,179 @@
+{
+  "questions": [
+    {
+      "keywords": ["hi", "hello", "hey"],
+      "answer": "Hello 👋 Welcome to our jewelry store. How can I assist you today?"
+    },
+    {
+      "keywords": ["good morning"],
+      "answer": "Good morning ☀️ How can I help you with our jewelry collection?"
+    },
+    {
+      "keywords": ["good evening"],
+      "answer": "Good evening 🌙 Looking for something special today?"
+    },
+
+    {
+      "keywords": ["rings", "ring"],
+      "answer": "We offer gold, diamond, silver, platinum, and budget-friendly rings 💍."
+    },
+    {
+      "keywords": ["gold rings"],
+      "answer": "Our gold rings are available in 18K and 22K purity."
+    },
+    {
+      "keywords": ["diamond rings"],
+      "answer": "We have certified diamond rings perfect for engagements 💎."
+    },
+    {
+      "keywords": ["silver rings"],
+      "answer": "Silver rings are available in daily-wear and trendy designs."
+    },
+
+    {
+      "keywords": ["earrings", "earring"],
+      "answer": "Our earrings include studs, hoops, jhumkas, and bridal designs ✨."
+    },
+    {
+      "keywords": ["gold earrings"],
+      "answer": "Gold earrings are available in traditional and modern styles."
+    },
+    {
+      "keywords": ["diamond earrings"],
+      "answer": "Diamond earrings come with certification and premium finish."
+    },
+
+    {
+      "keywords": ["necklace", "necklaces"],
+      "answer": "We have elegant necklaces for daily wear and weddings 💎."
+    },
+    {
+      "keywords": ["gold necklace"],
+      "answer": "Gold necklaces are available in light-weight and bridal sets."
+    },
+    {
+      "keywords": ["diamond necklace"],
+      "answer": "Diamond necklaces are ideal for weddings and parties."
+    },
+
+    {
+      "keywords": ["bracelet", "bracelets"],
+      "answer": "We offer gold, silver, and diamond bracelets."
+    },
+    {
+      "keywords": ["bangles", "bangle"],
+      "answer": "Our bangles include traditional, designer, and daily-wear styles."
+    },
+
+    {
+      "keywords": ["bridal jewelry"],
+      "answer": "We offer complete bridal jewelry sets including necklace, earrings, bangles, and rings 👰."
+    },
+    {
+      "keywords": ["wedding jewelry"],
+      "answer": "Our wedding jewelry collection is customizable and certified."
+    },
+
+    {
+      "keywords": ["men jewelry"],
+      "answer": "We offer men’s rings, chains, bracelets, and pendants."
+    },
+    {
+      "keywords": ["kids jewelry"],
+      "answer": "Kids jewelry includes lightweight gold and silver designs."
+    },
+
+    {
+      "keywords": ["custom jewelry"],
+      "answer": "Yes, we offer custom-made jewelry. Please share your design idea ✨."
+    },
+    {
+      "keywords": ["design my jewelry"],
+      "answer": "Sure! Our experts can help you design your dream jewelry."
+    },
+
+    {
+      "keywords": ["gold purity"],
+      "answer": "We offer 18K and 22K BIS hallmarked gold."
+    },
+    {
+      "keywords": ["diamond certification"],
+      "answer": "All diamonds are IGI or GIA certified."
+    },
+
+    {
+      "keywords": ["price", "cost"],
+      "answer": "Prices depend on weight, purity, and design. Please share what you’re looking for."
+    },
+    {
+      "keywords": ["cheap jewelry"],
+      "answer": "We have budget-friendly jewelry starting from affordable prices."
+    },
+
+    {
+      "keywords": ["ring size"],
+      "answer": "We can help you find the perfect ring size using our size guide."
+    },
+
+    {
+      "keywords": ["return", "refund"],
+      "answer": "We offer a 7-day hassle-free return policy."
+    },
+    {
+      "keywords": ["exchange"],
+      "answer": "Exchange is available as per store policy."
+    },
+
+    {
+      "keywords": ["delivery"],
+      "answer": "We provide safe and insured delivery across India 🚚."
+    },
+    {
+      "keywords": ["shipping time"],
+      "answer": "Delivery usually takes 5–7 working days."
+    },
+
+    {
+      "keywords": ["payment methods"],
+      "answer": "We accept UPI, credit cards, debit cards, net banking, and cash."
+    },
+    {
+      "keywords": ["emi"],
+      "answer": "Yes, EMI options are available on select purchases."
+    },
+
+    {
+      "keywords": ["store location"],
+      "answer": "Please share your city to find the nearest store."
+    },
+    {
+      "keywords": ["store timing"],
+      "answer": "Our stores are open from 10 AM to 9 PM."
+    },
+
+    {
+      "keywords": ["offers", "discount"],
+      "answer": "We have seasonal offers and festive discounts 🎉."
+    },
+
+    {
+      "keywords": ["warranty"],
+      "answer": "Jewelry comes with a lifetime maintenance warranty."
+    },
+    {
+      "keywords": ["buyback"],
+      "answer": "Yes, we offer gold buyback as per current market rates."
+    },
+
+    {
+      "keywords": ["jewelry care"],
+      "answer": "Store jewelry in a dry place and avoid chemicals for long-lasting shine."
+    },
+
+    {
+      "keywords": ["contact support"],
+      "answer": "You can contact our support team for any assistance."
+    }
+  ],
+  "default_answer": "Sorry, I didn’t understand that. You can ask about rings, earrings, necklaces, prices, or returns."
+}

@@ -1,0 +1,230 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(-45deg, #fff1d6, #efe4ff, #e3f7ff, #ffe7cc);
+    background-size: 400% 400%;
+    animation: bgShift 12s ease infinite;
+  }
+
+  /* ---------- PRODUCT RATING ---------- */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.rating i {
+  color: #f1c40f;
+  font-size: 1.1rem;
+}
+
+.rating .empty {
+  color: #ddd;
+}
+
+.rating-text {
+  font-size: 0.85rem;
+  color: #666;
+  margin-left: 6px;
+}
+
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* IMAGE FIX - ALWAYS FITS PERFECTLY */
+  .product-img-container {
+    width: 100%;
+    height: 450px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+    animation: fadeIn .6s ease-out;
+  }
+
+  .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* PERFECT FIT */
+    transition: transform .45s ease;
+  }
+
+  .product-img-container:hover .product-image {
+    transform: scale(1.06);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* DETAILS BOX */
+  .product-detail-box {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+    animation: fadeIn .8s ease-out;
+    border: 1px solid rgba(255,255,255,0.45);
+  }
+
+  /* Title Gradient */
+  .product-title {
+    font-size: 2rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #6f42c1, #d4a017);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Price */
+  .price-main {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #28a745;
+  }
+  .price-old {
+    font-size: 1rem;
+    color: #888;
+  }
+
+  /* Buttons */
+  .btn-add {
+    background: linear-gradient(135deg, #d4a017, #8a42c1);
+    color: #fff !important;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+  }
+  .btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.18);
+    background: linear-gradient(135deg, #c08f16, #6b2bbf);
+  }
+
+  .btn-back {
+    border-radius: 12px;
+    font-weight: 600;
+  }
+
+  /* Details list */
+  .detail-list li {
+    padding: 5px 0;
+    font-size: 0.95rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    .product-img-container {
+      height: 320px;
+    }
+  }
+</style>
+
+
+<div class="row g-4 my-4">
+
+  <!-- IMAGE SECTION -->
+  <div class="col-md-6">
+    <div class="product-img-container">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" class="product-image" alt="{{ product.name }}">
+      {% else %}
+        <div class="d-flex align-items-center justify-content-center" style="height:100%; background:#f8f9fa;">
+          <span class="text-muted">No image available</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- DETAILS SECTION -->
+  <div class="col-md-6">
+    <div class="product-detail-box">
+
+      <h2 class="product-title">{{ product.name }}</h2>
+      <p class="text-muted mb-2">SKU: {{ product.sku }}</p>
+
+      <!-- PRICE -->
+<!-- PRICE -->
+<div class="mb-2">
+  {% if product.discount_percent %}
+    <div class="price-main">₹{{ product.discounted_price|floatformat:2 }}</div>
+    <div class="price-old"><del>₹{{ product.price|floatformat:2 }}</del></div>
+  {% else %}
+    <div class="price-main">₹{{ product.price|floatformat:2 }}</div>
+  {% endif %}
+</div>
+
+<!-- ⭐ PRODUCT RATING -->
+<div class="rating">
+  <i class="bi bi-star-fill"></i>
+  <i class="bi bi-star-fill"></i>
+  <i class="bi bi-star-fill"></i>
+  <i class="bi bi-star-half"></i>
+  <i class="bi bi-star empty"></i>
+  <span class="rating-text">(3.5/5)</span>
+</div>
+<!-- ⭐ END RATING -->
+
+
+      <!-- DESCRIPTION -->
+      <p class="text-secondary mb-4">{{ product.description|linebreaksbr }}</p>
+
+      <!-- STOCK -->
+      <p class="mb-3">
+        <strong>Stock:</strong>
+        {% if product.stock > 0 %}
+          <span class="text-success">{{ product.stock }} available</span>
+        {% else %}
+          <span class="text-danger">Out of stock</span>
+        {% endif %}
+      </p>
+
+      <!-- BUTTONS -->
+      <div class="d-flex flex-wrap gap-3 mb-4">
+        {% if product.stock > 0 %}
+        <a href="{% url 'shop:add_to_cart' product.id %}" class="btn btn-add btn-lg shadow-sm">
+          <i class="bi bi-cart-plus"></i> Add to Cart
+        </a>
+        {% else %}
+        <button class="btn btn-secondary btn-lg" disabled>Out of stock</button>
+        {% endif %}
+
+        <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary btn-lg btn-back">
+          Back to Shop
+        </a>
+      </div>
+
+      <hr>
+
+      <!-- ADDITIONAL DETAILS -->
+      <h6 class="fw-bold">Product Details</h6>
+      <ul class="detail-list list-unstyled">
+        <li><strong>Category:</strong> {{ product.category.name }}</li>
+        <li><strong>Added on:</strong> {{ product.created_at|date:"d M, Y" }}</li>
+      </ul>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+

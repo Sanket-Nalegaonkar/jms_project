@@ -1,0 +1,303 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ------------------ Background Animation ------------------ */
+  .contact-bg {
+    background: linear-gradient(-45deg, #fff4e5, #f4e9ff, #e6f9ff, #fff1d6);
+    background-size: 400% 400%;
+    animation: bgShift 10s ease infinite;
+    padding: 70px 0;
+  }
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ------------------ Main Contact Card ------------------ */
+  .contact-card {
+    max-width: 1050px;
+    margin: auto;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 40px 45px;
+    border: 1px solid rgba(255,215,141,0.35);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+    animation: fadeIn .6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ------------------ Page Title ------------------ */
+  .contact-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #6f42c1, #e5a63b);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .contact-sub {
+    font-size: 1.05rem;
+    color: #666;
+    margin-bottom: 30px;
+    font-weight: 500;
+  }
+
+  /* ------------------ Form Styling ------------------ */
+  .form-control {
+    border-radius: 12px;
+    padding: 12px 15px;
+    border: 1px solid #d4c9bf;
+    background: #fffdf9;
+    transition: .25s;
+  }
+
+  .form-control:focus {
+    border-color: #b88a39;
+    box-shadow: 0 0 0 0.15rem rgba(216, 168, 72, 0.35);
+  }
+
+  label {
+    font-weight: 600;
+    color: #533f82;
+  }
+
+  /* ------------------ Send Button ------------------ */
+  .btn-send {
+    background: linear-gradient(135deg, #d4a017, #6f42c1);
+    border: none;
+    padding: 12px 22px;
+    color: #fff;
+    font-weight: 700;
+    border-radius: 14px;
+    transition: .3s;
+  }
+  .btn-send:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  }
+
+  /* ------------------ Info Box ------------------ */
+  .info-box {
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.85);
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+  }
+
+  .info-title {
+    font-weight: 700;
+    color: #6f42c1;
+    font-size: 1.2rem;
+  }
+
+  .info-item {
+    margin-bottom: 10px;
+    font-weight: 500;
+    color: #444;
+  }
+
+  .info-item i {
+    color: #d4a017;
+  }
+
+  /* ------------------ Social Icons ------------------ */
+  .contact-social i {
+    font-size: 1.7rem;
+    color: #6f42c1;
+    transition: .3s;
+    cursor: pointer;
+  }
+  .contact-social i:hover {
+    color: #d4a017;
+    transform: scale(1.2);
+  }
+
+  @media (max-width: 768px) {
+    .contact-card { padding: 25px; }
+    .contact-title { font-size: 2rem; }
+  }
+
+
+  /* Reach Us Card Upgrade */
+.reach-us-box {
+  padding: 32px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #fdf9f1);
+  border: 1px solid rgba(180,140,60,0.25);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+.reach-title {
+  font-weight: 800;
+  color: #6f42c1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-gold {
+  font-size: 2.2rem;
+  color: #d4a017;
+  margin-right: 12px;
+}
+
+.reach-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.reach-item h6 {
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.reach-item p {
+  margin: 0;
+  color: #444;
+  font-weight: 500;
+}
+
+.gold-divider {
+  height: 2px;
+  background: linear-gradient(90deg, #d4a017, #6f42c1);
+  border-radius: 4px;
+  margin: 20px 0;
+}
+
+.hours {
+  font-weight: 500;
+  color: #444;
+  line-height: 1.6;
+}
+
+</style>
+
+<!-- ================== PAGE CONTENT ================== -->
+<div class="contact-bg">
+  <div class="container">
+    <div class="contact-card">
+
+      <div class="row g-4">
+
+        <!-- LEFT SIDE: FORM -->
+        <div class="col-lg-7">
+          <h2 class="contact-title">Contact Us</h2>
+          <p class="contact-sub">Have questions? Our team is here to help you with anything you need.</p>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-{{ message.tags }} shadow-sm">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <form method="post">
+            {% csrf_token %}
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                {{ form.name.label_tag }}
+                {{ form.name }}
+                {% if form.name.errors %}<small class="text-danger">{{ form.name.errors.0 }}</small>{% endif %}
+              </div>
+
+              <div class="col-md-6">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {% if form.email.errors %}<small class="text-danger">{{ form.email.errors.0 }}</small>{% endif %}
+              </div>
+
+              <div class="col-12">
+                {{ form.subject.label_tag }}
+                {{ form.subject }}
+                {% if form.subject.errors %}<small class="text-danger">{{ form.subject.errors.0 }}</small>{% endif %}
+              </div>
+
+              <div class="col-12">
+                {{ form.message.label_tag }}
+                {{ form.message }}
+                {% if form.message.errors %}<small class="text-danger">{{ form.message.errors.0 }}</small>{% endif %}
+              </div>
+
+              <div class="col-12 mt-2">
+                <button class="btn-send">Send Message</button>
+                <button type="reset" class="btn btn-outline-secondary rounded-3 ms-2">Reset</button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <!-- RIGHT SIDE: DETAILS -->
+       <!-- RIGHT SIDE: DETAILS -->
+<div class="col-lg-5">
+  <div class="info-box reach-us-box">
+
+    <h4 class="reach-title mb-3">
+      <i class="bi bi-geo-alt-fill me-2"></i> Reach Us
+    </h4>
+
+    <div class="reach-item">
+      <i class="bi bi-geo-alt-fill icon-gold"></i>
+      <div>
+        <h6>Address</h6>
+        <p>Near D-Mart, Sargam Society,
+Karve Nagar, Pune,
+Maharashtra – 411052, India</p>
+      </div>
+    </div>
+
+    <div class="reach-item">
+      <i class="bi bi-envelope-fill icon-gold"></i>
+      <div>
+        <h6>Email</h6>
+        <p>support@jewelleryshop.com</p>
+      </div>
+    </div>
+
+    <div class="reach-item">
+      <i class="bi bi-telephone-fill icon-gold"></i>
+      <div>
+        <h6>Phone</h6>
+        <p>+91 9763647201</p>
+      </div>
+    </div>
+
+    <div class="gold-divider"></div>
+
+    <h5 class="info-title">Business Hours</h5>
+    <p class="hours">Mon – Sat: 10:00 AM – 7:00 PM <br> Sunday: Closed</p>
+
+    <div class="gold-divider"></div>
+
+    <h5 class="info-title">Follow Us</h5>
+    <div class="contact-social d-flex gap-3 mt-2">
+      <i class="bi bi-facebook"></i>
+      <i class="bi bi-instagram"></i>
+      <i class="bi bi-twitter"></i>
+      <i class="bi bi-linkedin"></i>
+    </div>
+
+  </div>
+</div>
+
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

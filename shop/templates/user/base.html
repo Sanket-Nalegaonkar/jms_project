@@ -1,0 +1,614 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Jewellery Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+      body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #fafafa;
+      }
+
+      /* -------- NAVBAR -------- */
+      .navbar {
+        background: linear-gradient(135deg, #000, #4a3d2f);
+  height: 95px;
+  padding: 0;
+  position: relative;
+  z-index: 1050;
+      }
+      .navbar-brand {
+        font-weight: 800;
+        font-size: 2rem;
+        letter-spacing: 1px;
+        color: #f8d47b !important;
+        text-transform: uppercase;
+      }
+
+      .navbar .container {
+  height: 100%;
+}
+
+.navbar-brand {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.dropdown-menu {
+  z-index: 1060;
+}
+
+.navbar-logo {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+}
+.navbar,
+.navbar .container,
+.navbar-collapse {
+  overflow: visible !important;
+}
+
+      .nav-link {
+        color: #f1f1f1 !important;
+        font-weight: 500;
+        margin-right: 10px;
+      }
+      .nav-link:hover {
+        color: #f8d47b !important;
+      }
+      .navbar-brand img {
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover img {
+  transform: scale(1.1);
+}
+
+
+
+      /* Cart Icon */
+      .cart-icon {
+        transition: 0.3s;
+      }
+      .cart-icon:hover {
+        transform: scale(1.2);
+        color: #f8d47b !important;
+      }
+
+      /* -------- SEARCH BAR -------- */
+      .search-input {
+        border-radius: 30px;
+        padding: 10px 20px;
+        border: 2px solid #d4b36c;
+      }
+
+      /* -------- CATEGORY BADGES -------- */
+      .category-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #d4b36c, #6d4e14);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+      }
+      .category-badge:hover {
+        transform: scale(1.1);
+        color: #fff;
+      }
+
+      /* -------- PRODUCT CARDS -------- */
+      .product-card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        background: #fff;
+        transition: 0.3s;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      }
+      .product-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+      }
+
+      .product-img {
+        height: 260px;
+        object-fit: cover;
+        transition: 0.4s;
+      }
+      .product-card:hover .product-img {
+        transform: scale(1.07);
+      }
+
+      .price-tag {
+        color: #c59d3f;
+        font-weight: 700;
+        font-size: 1.25rem;
+      }
+
+
+
+      /* -------- FOOTER -------- */
+      footer {
+        background: #1b1b1b;
+        color: #d9d9d9;
+      }
+      footer h5 {
+        color: #f8d47b;
+        font-weight: 700;
+      }
+      footer a {
+        color: #fff;
+      }
+      footer a:hover {
+        color: #f8d47b;
+      }
+
+      .social-icon {
+        font-size: 1.8rem;
+        transition: .3s;
+      }
+      .social-icon:hover {
+        transform: scale(1.2);
+        color: #f8d47b !important;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .navbar-brand {
+          font-size: 1.5rem;
+        }
+      }
+
+
+      /* Chat Icon */
+#chat-icon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #d4af37; /* gold */
+  color: white;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Chat Window */
+#chatbox {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  z-index: 9999;
+}
+
+/* Header */
+#chat-header {
+  background: #d4af37;
+  color: white;
+  padding: 10px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Messages */
+#chat-log {
+  padding: 10px;
+  height: 220px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+/* Input */
+#chat-input-area {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+#chat-input-area input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+}
+
+#chat-input-area button {
+  border: none;
+  background: #d4af37;
+  color: white;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+/* ===== Chat Icon ===== */
+#chat-icon {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 58px;
+  height: 58px;
+  background: #c9a24d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  z-index: 9999;
+}
+
+/* ===== Chat Window ===== */
+#chatbox {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 340px;
+  height: 460px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+/* ===== Header ===== */
+#chat-header {
+  background: #c9a24d;
+  color: white;
+  padding: 14px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#chat-close {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* ===== Messages ===== */
+#chat-log {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  background: #fafafa;
+}
+
+.user-msg {
+  background: #f3e7c5;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  align-self: flex-end;
+  max-width: 80%;
+}
+
+.bot-msg {
+  background: #eaeaea;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  max-width: 80%;
+}
+
+/* ===== Input Area ===== */
+#chat-input-area {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+#chat-input-area input {
+  flex: 1;
+  border: none;
+  padding: 12px;
+  outline: none;
+}
+
+#chat-input-area button {
+  background: #c9a24d;
+  border: none;
+  color: white;
+  padding: 0 18px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+
+    </style>
+  </head>
+
+  <body>
+
+    <!-- NAVBAR -->
+   <nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2"
+   href="{% url 'shop:product_list' %}">
+
+<img src="{% static 'images/logo.png' %}"
+     alt="SP Trends Logo"
+     class="navbar-logo">
+
+
+  <span>SP TRENDS</span>
+</a>
+
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- SEARCH BAR -->
+      <form class="d-flex ms-auto" method="get" action="">
+        <input class="form-control search-input me-2" name="q" placeholder="Search jewellery...">
+        <button class="btn btn-warning px-4 rounded-pill">Search</button>
+      </form>
+
+      <!-- NAV LINKS -->
+      <ul class="navbar-nav ms-4">
+
+        <!-- ABOUT US -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'shop:about' %}">About Us</a>
+        </li>
+
+        <li class="nav-item">
+  <a class="nav-link" href="{% url 'shop:contact' %}">Contact</a>
+</li>
+
+<!-- CATEGORIES DROPDOWN -->
+<li class="nav-item dropdown">
+  <a class="nav-link dropdown-toggle fw-semibold"
+     href="#"
+     id="categoriesDropdown"
+     role="button"
+     data-bs-toggle="dropdown"
+     aria-expanded="false">
+    Categories
+  </a>
+
+  <ul class="dropdown-menu shadow border-0 rounded-3">
+
+    <li>
+      <a class="dropdown-item"
+         href="{% url 'shop:product_list' %}">
+        All Products
+      </a>
+    </li>
+
+    <li><hr class="dropdown-divider"></li>
+
+    {% if categories %}
+      {% for c in categories %}
+        <li>
+          <a class="dropdown-item"
+             href="{% url 'shop:product_list' %}?category={{ c.slug }}">
+            {{ c.name }}
+          </a>
+        </li>
+      {% endfor %}
+    {% endif %}
+
+  </ul>
+</li>
+
+
+
+        {% if user.is_authenticated %}
+
+
+        <!-- USER DROPDOWN -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">{{ user.username }}</a>
+
+          <ul class="dropdown-menu dropdown-menu-end">
+                  <!-- CART -->
+        <li>
+          <a class="dropdown-item" href="{% url 'shop:cart_view' %}">
+            <i class="bi bi-cart-fill"></i> Cart
+          </a>
+        </li>
+
+
+            <li><a class="dropdown-item" href="{% url 'shop:order_history' %}">
+              <i class="bi bi-receipt me-2"></i> Order History
+            </a></li>
+
+                        <li><a class="dropdown-item" href="{% url 'shop:profile_update' %}">
+              <i class="bi bi-person-lines-fill me-2"></i> Edit Profile
+            </a></li>
+
+            <li><a class="dropdown-item" href="{% url 'shop:logout' %}">
+              <i class="bi bi-box-arrow-right me-2"></i> Logout
+            </a></li>
+          </ul>
+        </li>
+
+        {% else %}
+
+        <!-- LOGIN -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'shop:login' %}">Login</a>
+        </li>
+
+        <!-- REGISTER -->
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'shop:register' %}">Register</a>
+        </li>
+
+        {% endif %}
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+
+    <!-- Flash Messages -->
+<div class="container-fluid mt-4 px-3 px-md-4">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% block content %}{% endblock %}
+</div>
+
+
+    <!-- FOOTER -->
+    <footer class="mt-5 pt-5 pb-3">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-md-4">
+            <h5>Jewellery Shop</h5>
+            <p>Premium jewellery crafted with love. Trusted by thousands of customers.</p>
+          </div>
+
+          <div class="col-md-4">
+            <h5>Quick Links</h5>
+<ul class="list-unstyled">
+  <li><a href="{% url 'shop:product_list' %}">Home</a></li>
+  <li><a href="{% url 'shop:return_policy' %}">Return & Privacy Policy</a></li>
+  <li><a href="{% url 'shop:services' %}">Our Services</a></li>
+  <li><a href="{% url 'shop:contact' %}">Support</a></li>
+</ul>
+
+          </div>
+
+          <div class="col-md-4">
+            <h5>Contact</h5>
+            <p><i class="bi bi-envelope-fill me-2"></i>support@jewelleryshop.com</p>
+            <p><i class="bi bi-telephone-fill me-2"></i>+91 98765 43210</p>
+
+            <div class="d-flex gap-3 mt-2">
+              <i class="bi bi-facebook social-icon"></i>
+              <i class="bi bi-instagram social-icon"></i>
+              <i class="bi bi-twitter social-icon"></i>
+              <i class="bi bi-linkedin social-icon"></i>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-light">
+        <p class="text-center mb-0">&copy; 2025 Jewellery Shop. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+
+
+<!-- ================= CHATBOT ICON ================= -->
+<!-- Chat Icon -->
+<div id="chat-icon" onclick="toggleChat()">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <path d="M21 11.5C21 6.8 16.97 3 12 3S3 6.8 3 11.5c0 2.4 1.1 4.6 3 6.1V21l3.2-1.7c.9.2 1.8.3 2.8.3 4.97 0 9-3.8 9-8.1Z"
+          fill="white"/>
+  </svg>
+</div>
+
+
+<!-- ================= CHATBOT WINDOW ================= -->
+<!-- Chatbot Window -->
+<div id="chatbox">
+  <div id="chat-header">
+    <span>Jewelry Assistant</span>
+    <span id="chat-close" onclick="toggleChat()">✕</span>
+  </div>
+
+  <div id="chat-log"></div>
+
+  <div id="chat-input-area">
+    <input
+      type="text"
+      id="user-input"
+      placeholder="Ask about rings, earrings..."
+    />
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+
+
+<script>
+function toggleChat() {
+  const chatbox = document.getElementById("chatbox");
+  const chatLog = document.getElementById("chat-log");
+
+  if (chatbox.style.display === "none" || chatbox.style.display === "") {
+    chatbox.style.display = "flex";
+
+    if (chatLog.innerHTML === "") {
+      chatLog.innerHTML =
+        `<div class="bot-msg">Hello 👋 How can I help you with jewelry today?</div>`;
+    }
+  } else {
+    chatbox.style.display = "none";
+  }
+}
+
+function sendMessage() {
+  const input = document.getElementById("user-input");
+  const message = input.value.trim();
+  if (!message) return;
+
+  const chatLog = document.getElementById("chat-log");
+
+  chatLog.innerHTML += `<div class="user-msg">${message}</div>`;
+
+  fetch(`/chatbot/?message=${encodeURIComponent(message)}`)
+    .then(res => res.json())
+    .then(data => {
+      chatLog.innerHTML += `<div class="bot-msg">${data.reply}</div>`;
+      chatLog.scrollTop = chatLog.scrollHeight;
+    });
+
+  input.value = "";
+}
+
+/* Enter key support */
+document.getElementById("user-input").addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    sendMessage();
+  }
+});
+</script>
+
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  </body>
+</html>

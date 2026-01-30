@@ -1,0 +1,55 @@
+{% extends 'admin/base_admin.html' %} {% block content %}
+<h2>
+  Products
+  <a href="{% url 'shop:admin_product_add' %}" class="btn btn-sm btn-primary"
+    >Add</a
+  >
+</h2>
+<form class="mb-2">
+  <div class="input-group">
+    <input
+      class="form-control"
+      name="q"
+      placeholder="Search by name or category"
+      value="{{ q }}"
+    />
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+  </div>
+</form>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>SKU</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Stock</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.sku }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.category.name }}</td>
+      <td>{{ p.discounted_price }}</td>
+      <td>{{ p.stock }}</td>
+      <td>
+        <a
+          href="{% url 'shop:admin_product_edit' p.id %}"
+          class="btn btn-sm btn-warning"
+          >Edit</a
+        >
+        <a
+          href="{% url 'shop:admin_product_delete' p.id %}"
+          class="btn btn-sm btn-danger"
+          onclick="return confirm('Delete?')"
+          >Delete</a
+        >
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

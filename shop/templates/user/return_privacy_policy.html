@@ -1,0 +1,229 @@
+{% extends 'user/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+/* ---------- HERO ---------- */
+.policy-hero {
+  background: linear-gradient(135deg, #000, #4a3d2f);
+  color: #f8d47b;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.policy-hero h1 {
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.policy-hero p {
+  max-width: 700px;
+  margin: 15px auto 0;
+  color: #f3e6c1;
+}
+
+/* ---------- CARDS ---------- */
+.policy-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: .3s;
+  height: 100%;
+}
+
+.policy-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+}
+
+.policy-icon {
+  font-size: 2.2rem;
+  color: #c59d3f;
+  margin-bottom: 15px;
+}
+
+.policy-card h5 {
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #4a3d2f;
+}
+
+.policy-card li,
+.policy-card p {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+/* ---------- HIGHLIGHTS ---------- */
+.alert-box {
+  background: #fff6dc;
+  border-left: 6px solid #c59d3f;
+  padding: 20px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+
+.alert-danger-custom {
+  background: #fff1f1;
+  border-left: 6px solid #d9534f;
+  color: #7a1f1f;
+}
+
+/* ---------- EMAIL ---------- */
+.email-box {
+  background: #1b1b1b;
+  color: #f8d47b;
+  padding: 14px 24px;
+  border-radius: 30px;
+  display: inline-block;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+
+/* ---------- SECTION SPACING ---------- */
+.policy-section-wrapper {
+  margin-top: -60px;
+  padding-bottom: 60px;
+}
+</style>
+
+<!-- HERO -->
+<section class="policy-hero">
+  <h1>Return, Replacement & Cancellation</h1>
+  <p>
+    At SP Trends, we believe in transparent policies that build trust
+    and ensure a smooth shopping experience for our customers.
+  </p>
+</section>
+
+<!-- CONTENT -->
+<section class="container policy-section-wrapper">
+
+  <div class="row g-4">
+
+    <!-- RETURN -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">📦</div>
+        <h5>Return & Replacement</h5>
+        <ul>
+          <li>Broken or damaged product</li>
+          <li>Missing item in the parcel</li>
+          <li>Wrong product delivered</li>
+        </ul>
+
+        <div class="alert-box alert-danger-custom mt-3">
+          Refunds are not available. Only replacements are provided.
+        </div>
+      </div>
+    </div>
+
+    <!-- UNBOXING -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">🎥</div>
+        <h5>Mandatory Unboxing Video</h5>
+        <ul>
+          <li>Show sealed package</li>
+          <li>Continuous unboxing (no cuts)</li>
+          <li>Clear product defect visibility</li>
+        </ul>
+
+        <div class="alert-box">
+          Claims without unboxing video will not be accepted.
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESS -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">📩</div>
+        <h5>How to Raise a Request</h5>
+        <ul>
+          <li>Order ID & registered contact number</li>
+          <li>Minimum 2 product photos</li>
+          <li>Unboxing video</li>
+        </ul>
+
+        <p class="mt-2">Send details to:</p>
+        <div class="email-box">sp_trends@gmail.com</div>
+      </div>
+    </div>
+
+    <!-- WARRANTY -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">🛠️</div>
+        <h5>Warranty Policy</h5>
+        <p>
+          Issues related to size, fit, or quality reported after 48 hours
+          require warehouse quality assessment.
+        </p>
+        <ul>
+          <li>Product repair or replacement</li>
+          <li>No refunds under warranty</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TIME -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">⏳</div>
+        <h5>Processing Time</h5>
+        <ul>
+          <li>24–48 working hours review</li>
+          <li>Processing after complete details</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- GUIDELINES -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">📌</div>
+        <h5>Important Guidelines</h5>
+        <ul>
+          <li>Original packaging required</li>
+          <li>No misuse-damaged products</li>
+          <li>Replaced items are non-refundable</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- TERMS -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">📜</div>
+        <h5>Terms & Conditions</h5>
+        <ul>
+          <li>Report issues within 48 hours</li>
+          <li>No returns except valid reasons</li>
+          <li>No refunds under any condition</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CANCELLATION -->
+    <div class="col-md-6">
+      <div class="policy-card">
+        <div class="policy-icon">❌</div>
+        <h5>Cancellation Policy</h5>
+        <ul>
+          <li>No cancellation after dispatch</li>
+          <li>Post-shipment → store credit only</li>
+          <li>Shipping charges non-refundable</li>
+          <li>No festival offer cancellations</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+{% endblock %}

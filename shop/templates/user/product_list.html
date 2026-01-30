@@ -1,0 +1,1143 @@
+{% extends 'user/base.html' %}
+{% block content %}
+{% load static %}
+
+
+<style>
+/* ---------- GLOBAL ---------- */
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ================= FIX VERTICAL SCROLLBAR ================= */
+
+/* ================= REMOVE UNWANTED VERTICAL SCROLLBAR ================= */
+
+/* Reset page */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+/* Bootstrap modal forces scrollbar – fix it */
+body.modal-open {
+  overflow: auto !important;
+  padding-right: 0 !important;
+}
+
+/* Prevent backdrop from increasing page height */
+.modal-backdrop {
+  height: 100vh !important;
+}
+
+
+/* ---------- FULL WIDTH LAYOUT FIX ---------- */
+.container,
+.container-lg,
+.container-md,
+.container-sm,
+.container-xl,
+.container-xxl {
+  max-width: 96% !important;   /* almost full width */
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+
+/* ---------- SIDEBAR ---------- */
+.category-box {
+  background: linear-gradient(145deg, #ffffff, #f8f8f8);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  border: 1px solid #eee;
+  position: sticky;
+  top: 90px;
+}
+
+.category-box h5 {
+  font-weight: 700;
+  color: #ba8b02;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.category-box ul li {
+  background: transparent !important;
+  margin-bottom: 5px;
+}
+
+.category-box ul li a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #333;
+  padding: 8px 10px;
+  display: block;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.category-box ul li a:hover {
+  background: #f5e4b8;
+  color: #8a6d1a;
+  padding-left: 14px;
+}
+
+/* ---------- PRODUCT CARD ---------- */
+.product-card {
+  border: none !important;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .3s ease;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+}
+
+/* SALE TAG */
+.sale-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #d4a017;
+  color: #fff;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  border-radius: 20px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  z-index: 10;            /* 🔴 ADD */
+  pointer-events: none;  /* 🔴 ADD */
+}
+
+.product-image-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  z-index: 1;   /* 🔴 ADD */
+}
+
+
+
+/* PRODUCT IMAGE */
+.product-image {
+  height: 220px;
+  object-fit: cover;
+  transition: .4s ease-in-out;
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.08);
+}
+
+/* BODY */
+.card-body h5 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.price-box {
+  font-size: 1.1rem;
+}
+
+.discounted-price {
+  color: #2b8a3e;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.old-price {
+  color: #888;
+  margin-left: 7px;
+  text-decoration: line-through;
+}
+
+/* BUTTONS */
+.btn-view {
+  border-radius: 30px;
+  padding: 6px 18px;
+}
+
+.btn-cart {
+  border-radius: 30px;
+  padding: 6px 18px;
+  background: linear-gradient(135deg, #e6b325, #a57a00);
+  border: none;
+}
+
+.btn-cart:hover {
+  background: linear-gradient(135deg, #f0c33c, #b68c0c);
+}
+
+/* ---------- PAGINATION ---------- */
+.pagination .page-item .page-link {
+  color: #a57a00;
+  font-weight: 600;
+  border-radius: 8px;
+  margin: 0 3px;
+}
+
+.pagination .page-item.active .page-link {
+  background: #a57a00;
+  color: white;
+  border: none;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width: 768px){
+  .category-box { margin-bottom: 25px; }
+  .product-image { height: 180px; }
+}
+
+/* ---------- SLIDER (REDUCED HEIGHT) ---------- */
+.slider-img {
+  height: 400px;        /* reduced from 420px */
+  object-fit: cover;
+}
+
+.carousel-caption {
+  background: rgba(0,0,0,0.45);
+  padding: 18px 22px;   /* slightly reduced */
+  border-radius: 14px;
+  max-width: 380px;
+}
+
+.carousel-caption h2 {
+  font-size: 1.6rem;
+}
+
+.carousel-caption p {
+  font-size: 0.95rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .slider-img {
+    height: 200px;      /* reduced for mobile */
+  }
+
+  .carousel-caption {
+    padding: 14px;
+    font-size: 0.85rem;
+  }
+
+  .carousel-caption h2 {
+    font-size: 1.3rem;
+  }
+}
+
+
+
+/* ---------- PRODUCT RATING (UI ONLY) ---------- */
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.rating i {
+  color: #f1c40f;   /* gold stars */
+  font-size: 0.9rem;
+}
+
+.rating .empty {
+  color: #ddd;
+}
+
+.rating-text {
+  font-size: 0.8rem;
+  color: #666;
+  margin-left: 6px;
+}
+
+
+
+/* ---------- MODAL ANIMATION ---------- */
+
+/* Initial hidden state */
+.modal.fade .modal-dialog {
+  transform: scale(0.85) translateY(40px);
+  opacity: 0;
+  transition: all 0.45s ease-in-out;
+}
+
+/* When modal is shown */
+.modal.show .modal-dialog {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Bounce effect */
+@keyframes modalBounce {
+  0% {
+    transform: scale(0.9) translateY(30px);
+  }
+  60% {
+    transform: scale(1.03) translateY(-5px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal.show .modal-dialog {
+  animation: modalBounce 0.5s ease;
+}
+
+
+.modal-backdrop.show {
+  backdrop-filter: blur(4px);
+  background-color: rgba(0, 0, 0, 0.55);
+}
+
+
+/* ---------- LUXURY MARQUEE ---------- */
+.luxury-marquee-wrapper {
+  background: linear-gradient(135deg, #fff8e6, #fdf3d6);
+  border-radius: 14px;
+  padding: 12px 0;
+  margin: 25px 0 35px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.luxury-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.luxury-marquee span {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #4a3d2f;
+  margin-right: 80px;
+  white-space: nowrap;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- FEATURE STRIP ---------- */
+.feature-strip {
+  background: #fff;
+  border-radius: 18px;
+  padding: 28px 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  margin-bottom: 45px;
+}
+
+.feature-box {
+  text-align: center;
+  padding: 20px;
+  border-radius: 14px;
+  transition: 0.3s ease;
+}
+
+.feature-box:hover {
+  background: #fff8e6;
+  transform: translateY(-6px);
+}
+
+.feature-icon {
+  font-size: 2rem;
+  color: #d4a017;
+  margin-bottom: 12px;
+}
+
+.feature-box h6 {
+  font-weight: 700;
+  color: #4a3d2f;
+  margin-bottom: 6px;
+}
+
+.feature-box p {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+
+/* ================= ROUND CATEGORY SECTION ================= */
+.category-section {
+  margin: 60px 0;
+}
+
+.category-title {
+  font-weight: 800;
+  color: #4a3d2f;
+  text-align: center;
+  margin-bottom: 45px;
+  letter-spacing: 1px;
+}
+
+/* Category Item */
+.category-item {
+  transition: 0.3s ease;
+}
+
+/* Circle Container */
+.category-circle {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  border: 4px solid #f1e3b5;
+  overflow: hidden;
+  transition: 0.35s ease;
+}
+
+/* Image */
+.category-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+/* Hover Effects */
+.category-item:hover .category-circle {
+  transform: translateY(-10px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+  border-color: #d4a017;
+}
+
+.category-item:hover img {
+  transform: scale(1.08);
+}
+
+/* Category Name */
+.category-name {
+  text-align: center;
+  font-weight: 700;
+  color: #4a3d2f;
+  margin-top: 8px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* Remove link underline */
+.category-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .category-circle {
+    width: 130px;
+    height: 130px;
+  }
+}
+
+
+/* ===== OUT OF STOCK BUTTON (COMPACT) ===== */
+.btn-out-stock {
+  background: linear-gradient(135deg, #d6d6d6, #b5b5b5);
+  color: #2b2b2b;
+  border: none;
+  border-radius: 22px;
+  padding: 6px 14px;     /* smaller width */
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: not-allowed;
+  opacity: 0.9;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.15);
+  white-space: nowrap;
+}
+
+
+/* Hover should NOT animate */
+.btn-out-stock:hover {
+  background: linear-gradient(135deg, #cfcfcf, #9e9e9e);
+  color: #2b2b2b;
+}
+
+
+
+/* ================= WATCH & BUY ================= */
+.watch-buy-section {
+  margin: 80px 0;
+}
+
+.watch-buy-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 2rem;
+  color: #4a3d2f;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+/* Horizontal scroll */
+.watch-buy-scroll {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  scroll-snap-type: x mandatory;
+}
+
+.watch-buy-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.watch-buy-scroll::-webkit-scrollbar-thumb {
+  background: #d4a017;
+  border-radius: 20px;
+}
+
+/* Card */
+.watch-buy-card {
+  min-width: 220px;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  scroll-snap-align: start;
+  transition: 0.35s ease;
+}
+
+.watch-buy-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+}
+
+/* Video */
+.video-wrapper {
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Play on hover */
+.watch-buy-card:hover video {
+  filter: brightness(1.05);
+}
+
+/* Info */
+.watch-buy-info {
+  padding: 14px;
+  text-align: center;
+}
+
+.product-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4a3d2f;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .video-wrapper {
+    height: 280px;
+  }
+
+  .watch-buy-card {
+    min-width: 180px;
+  }
+}
+
+
+/* ---------- PRODUCT IMAGE HOVER SWAP ---------- */
+.product-image-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.product-image-wrapper img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+/* Default image */
+.product-image-wrapper .main-img {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Hover image */
+.product-image-wrapper .hover-img {
+  opacity: 0;
+  z-index: 2;
+}
+
+/* On hover */
+.product-card:hover .main-img {
+  opacity: 0;
+  transform: scale(1.05);
+}
+
+.product-card:hover .hover-img {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+
+@media (max-width: 768px) {
+  .product-card:hover .main-img {
+    opacity: 1;
+    transform: none;
+  }
+
+  .product-card:hover .hover-img {
+    opacity: 0;
+  }
+}
+
+
+/* ================= MOVING IMAGE CARDS ================= */
+.moving-cards-section {
+  margin: 90px 0;
+}
+
+/* Title */
+.moving-cards-title {
+  text-align: center;
+  font-weight: 800;
+  font-size: 2.1rem;
+  color: #4a3d2f;
+  margin-bottom: 35px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper */
+.moving-cards-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Track (moves automatically) */
+.moving-cards-track {
+  display: flex;
+  width: max-content;
+  animation: moveCardsLeft 35s linear infinite;
+}
+
+/* Individual card */
+.moving-card {
+  width: 240px;
+  height: 320px;
+  margin-right: 26px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.15);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Image */
+.moving-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover effect (card lifts, motion continues) */
+.moving-card:hover {
+  transform: translateY(-8px);
+}
+
+/* Animation */
+@keyframes moveCardsLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .moving-card {
+    width: 160px;
+    height: 220px;
+  }
+}
+
+
+.product-section-title h2 {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 1px;
+}
+
+.product-section-title p {
+  font-size: 14px;
+}
+
+
+</style>
+
+
+<!-- ================= LUXURY MARQUEE ================= -->
+<div class="luxury-marquee-wrapper">
+  <div class="luxury-marquee">
+    <span>✨ Handcrafted Jewellery Made with Premium Materials</span>
+    <span>💎 Trusted by 1000+ Happy Customers Across India</span>
+    <span>🚚 Free Shipping on Orders Above ₹699</span>
+    <span>🎁 Elegant Designs Perfect for Every Occasion</span>
+
+    <!-- duplicate for smooth loop -->
+    <span>✨ Handcrafted Jewellery Made with Premium Materials</span>
+    <span>💎 Trusted by 10,000+ Happy Customers Across India</span>
+    <span>🚚 Free Shipping on Orders Above ₹599</span>
+    <span>🎁 Elegant Designs Perfect for Every Occasion</span>
+  </div>
+</div>
+
+<!-- ================= OFFER / NEW LAUNCH SLIDER ================= -->
+<div id="offerCarousel" class="carousel slide shadow rounded-4 overflow-hidden">
+
+
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#offerCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#offerCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#offerCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <!-- Slides -->
+  <div class="carousel-inner">
+
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <img src="{% static 'images/slider10.png' %}" class="d-block w-100 slider-img" alt="Offer">
+      <div class="carousel-caption text-start">
+        <h2 class="fw-bold">Festival Sale</h2>
+        <p>Flat 30% OFF on premium jewellery</p>
+        <a href="#" class="btn btn-warning rounded-pill px-4">Shop Now</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="{% static 'images/slider13.png' %}" class="d-block w-100 slider-img" alt="New Launch">
+      <div class="carousel-caption text-start">
+        <h2 class="fw-bold">New Arrivals</h2>
+        <p>Latest designs crafted with elegance</p>
+        <a href="#" class="btn btn-light rounded-pill px-4">Explore</a>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <img src="{% static 'images/slider14.png' %}" class="d-block w-100 slider-img" alt="Free Shipping">
+      <div class="carousel-caption text-start">
+        <h2 class="fw-bold">Free Shipping</h2>
+        <p>On all orders above ₹599</p>
+        <a href="#" class="btn btn-dark rounded-pill px-4">View Offers</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#offerCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#offerCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+
+
+<!-- ================= ROUND CATEGORY SECTION ================= -->
+<div class="category-section">
+  <h3 class="category-title">Shop by Category</h3>
+
+  <div class="row justify-content-center g-4">
+
+    {% for c in categories %}
+    <div class="col-lg-3 col-md-4 col-6 text-center category-item">
+
+      <a href="{% url 'shop:product_list' %}?category={{ c.slug }}"
+         class="category-link">
+
+        <div class="category-circle">
+          <img src="{% static 'images/categories/' %}{{ c.slug }}.jpg"
+               alt="{{ c.name }}">
+        </div>
+
+        <div class="category-name">
+          {{ c.name }}
+        </div>
+
+      </a>
+
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+<!-- ================= PRODUCT SECTION TITLE ================= -->
+<div class="product-section-title text-center my-5">
+  <h2 class="fw-semibold">Our Products</h2>
+  <p class="text-muted">Discover timeless designs crafted for every moment</p>
+</div>
+
+
+
+
+<div class="row">
+
+
+  <!-- PRODUCT GRID -->
+  <div class="col-md-12">
+    <div class="row">
+
+      
+
+      {% for p in products %}
+      <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+
+        <div class="card product-card">
+
+<div class="product-image-wrapper">
+  {% if p.image %}
+    <img src="{{ p.image.url }}" class="product-image main-img">
+  {% endif %}
+
+  {% if p.hover_image %}
+    <img src="{{ p.hover_image.url }}" class="product-image hover-img">
+  {% endif %}
+</div>
+
+          <!-- Sale Tag Example -->
+          <div class="sale-tag">Sale</div>
+          {% if p.stock == 0 %}
+  <div class="sale-tag bg-danger">Sold Out</div>
+{% endif %}
+
+
+
+
+          <div class="card-body">
+  <h5>{{ p.name }}</h5>
+
+  <div class="price-box mb-3">
+    <span class="discounted-price">₹{{ p.discounted_price }}</span>
+    <span class="old-price">₹{{ p.price }}</span>
+    
+  </div>
+
+  <!-- ⭐ RATING START -->
+  <div class="rating">
+    <i class="bi bi-star-fill"></i>
+    <i class="bi bi-star-fill"></i>
+    <i class="bi bi-star-fill"></i>
+    <i class="bi bi-star-half"></i>
+    <i class="bi bi-star empty"></i>
+    <span class="rating-text">(3.5/5)</span>
+  </div>
+  <!-- ⭐ RATING END -->
+
+  <div class="d-flex justify-content-between">
+    <a href="{% url 'shop:product_detail' p.id %}" class="btn btn-outline-dark btn-view">
+      View
+    </a>
+
+
+   {% if p.stock > 0 %}
+  <a href="{% url 'shop:add_to_cart' p.id %}" class="btn btn-cart text-white">
+    Add to Cart
+  </a>
+{% else %}
+<div class="text-center">
+  <button class="btn btn-out-stock" disabled>
+    Out of Stock
+  </button>
+</div>
+
+{% endif %}
+
+
+  </div>
+</div>
+
+
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+
+    <!-- PAGINATION -->
+    <nav>
+      <ul class="pagination justify-content-center">
+
+        {% if products.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ products.previous_page_number }}">Prev</a>
+        </li>
+        {% endif %}
+
+        {% for num in products.paginator.page_range %}
+        <li class="page-item {% if products.number == num %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+
+        {% if products.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ products.next_page_number }}">Next</a>
+        </li>
+        {% endif %}
+
+      </ul>
+    </nav>
+  </div>
+</div>
+
+
+<!-- ================= WATCH & BUY SECTION ================= -->
+  <!-- ================= WATCH & BUY SECTION ================= -->
+  <div class="watch-buy-section">
+
+    <h2 class="watch-buy-title">Watch & Buy</h2>
+
+    <div class="watch-buy-scroll">
+
+      <!-- VIDEO 1 -->
+      <div class="watch-buy-card">
+        <div class="video-wrapper">
+<div class="watch-buy-card">
+  <div class="video-wrapper">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="{% static 'videos/01.mp4' %}" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="watch-buy-footer">
+    <p class="product-name">Radiant Drop Earrings</p>
+  </div>
+</div>
+
+        </div>
+        <div class="watch-buy-info">
+          <p class="product-name">Radiant Drop Earrings</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 2 -->
+      <div class="watch-buy-card">
+        <div class="video-wrapper">
+<div class="watch-buy-card">
+  <div class="video-wrapper">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="{% static 'videos/02.mp4' %}" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="watch-buy-footer">
+    <p class="product-name">Radiant Drop Earrings</p>
+  </div>
+</div>
+
+        </div>
+        <div class="watch-buy-info">
+          <p class="product-name">Crimson Heart Necklace</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 3 -->
+      <div class="watch-buy-card">
+        <div class="video-wrapper">
+<div class="watch-buy-card">
+  <div class="video-wrapper">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="{% static 'videos/03.mp4' %}" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="watch-buy-footer">
+    <p class="product-name">Radiant Drop Earrings</p>
+  </div>
+</div>
+
+        </div>
+        <div class="watch-buy-info">
+          <p class="product-name">Elegant Silver Anklet</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 4 -->
+      <div class="watch-buy-card">
+        <div class="video-wrapper">
+<div class="watch-buy-card">
+  <div class="video-wrapper">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="{% static 'videos/04.mp4' %}" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="watch-buy-footer">
+    <p class="product-name">Radiant Drop Earrings</p>
+  </div>
+</div>
+
+        </div>
+        <div class="watch-buy-info">
+          <p class="product-name">Amethyst Blossom Ring</p>
+        </div>
+      </div>
+
+      <!-- VIDEO 5 -->
+      <div class="watch-buy-card">
+        <div class="video-wrapper">
+<div class="watch-buy-card">
+  <div class="video-wrapper">
+    <video autoplay muted loop playsinline preload="metadata">
+      <source src="{% static 'videos/05.mp4' %}" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="watch-buy-footer">
+    <p class="product-name">Radiant Drop Earrings</p>
+  </div>
+</div>
+
+        </div>
+        <div class="watch-buy-info">
+          <p class="product-name">Royal Glow Bracelet</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+
+  <!-- ================= MOVING IMAGE CARDS ================= -->
+<div class="moving-cards-section">
+
+  <h2 class="moving-cards-title">Explore Our Collection</h2>
+
+  <div class="moving-cards-wrapper">
+    <div class="moving-cards-track">
+
+      <!-- Repeat twice for infinite loop -->
+      {% for i in "12345" %}
+      <div class="moving-card">
+        <img src="{% static 'images/moving_cards/card' %}{{ forloop.counter }}.jpg"
+             alt="Jewellery">
+      </div>
+      {% endfor %}
+
+      {% for i in "12345" %}
+      <div class="moving-card">
+        <img src="{% static 'images/moving_cards/card' %}{{ forloop.counter }}.jpg"
+             alt="Jewellery">
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>
+
+
+
+<!-- PROMO MODAL -->
+<div class="modal fade" id="offerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content border-0 rounded-4 overflow-hidden">
+
+      <!-- Header -->
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title fw-bold">✨ Special Offers for You</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body p-0">
+        <div class="row g-0">
+
+          <!-- Image -->
+          <div class="col-md-6">
+            <img src="{% static 'images/offer-banner.jpg' %}" 
+                 class="img-fluid h-100 w-100 p-4"
+                 >
+          </div>
+
+          <!-- Content -->
+          <div class="col-md-6 p-4">
+            <h4 class="fw-bold mb-3">🎉 Festival Sale</h4>
+
+            <ul class="list-unstyled">
+              <li class="mb-2">💎 Flat <b>30% OFF</b> on selected jewellery</li>
+              <li class="mb-2">🚚 <b>Free Shipping</b> on all orders</li>
+              <li class="mb-2">🎁 Free gift on orders above ₹1999</li>
+            </ul>
+
+            <p class="text-muted small mt-3">
+              * Limited time offer. Hurry up!
+            </p>
+
+            <button class="btn btn-dark w-100 mt-3" data-bs-dismiss="modal">
+              Start Shopping
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- AUTO POPUP SCRIPT -->
+<script>
+
+      document.addEventListener("DOMContentLoaded", function () {
+    const modalEl = document.getElementById("offerModal");
+    if (modalEl && !sessionStorage.getItem("offerPopupShown")) {
+      const offerModal = new bootstrap.Modal(modalEl);
+      offerModal.show();
+      sessionStorage.setItem("offerPopupShown", "true");
+    }
+  });
+  
+</script>
+{% endblock %}
+
+
+
+
+

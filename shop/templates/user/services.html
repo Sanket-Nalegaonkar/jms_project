@@ -1,0 +1,191 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: "Poppins", sans-serif;
+    }
+
+    /* Background */
+    .services-bg {
+        background: linear-gradient(-45deg, #fff2d8, #f3e8ff, #def5ff, #ffe8c2);
+        background-size: 400% 400%;
+        animation: bgShift 10s ease infinite;
+        padding: 60px 0;
+    }
+
+    @keyframes bgShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Card Wrapper */
+    .services-card {
+        background: #ffffffda;
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        padding: 50px 45px;
+        max-width: 1100px;
+        margin: auto;
+        box-shadow: 0 18px 45px rgba(0,0,0,.15);
+        border: 1px solid rgba(212,160,23,.25);
+        animation: fadeIn .6s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Title */
+    .services-title {
+        font-size: 2.7rem;
+        font-weight: 800;
+        text-align: center;
+        background: linear-gradient(90deg, #6f42c1, #d4a017, #b8860b);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 10px;
+    }
+
+    .services-subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+        color: #444;
+        margin-bottom: 45px;
+        font-weight: 500;
+    }
+
+    /* Service Box */
+    .service-box {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 35px 28px;
+        height: 100%;
+        text-align: center;
+        box-shadow: 0 10px 28px rgba(0,0,0,.08);
+        border: 1px solid rgba(212,160,23,.25);
+        transition: .35s ease;
+    }
+
+    .service-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 18px 40px rgba(0,0,0,.18);
+    }
+
+    .service-box i {
+        font-size: 2.8rem;
+        margin-bottom: 15px;
+        background: linear-gradient(135deg, #6f42c1, #d4a017);
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .service-box h5 {
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .service-box p {
+        font-size: .95rem;
+        color: #555;
+        line-height: 1.65;
+    }
+
+    @media (max-width: 768px) {
+        .services-title { font-size: 2.2rem; }
+        .services-card { padding: 30px; }
+    }
+</style>
+
+<div class="services-bg">
+    <div class="container">
+        <div class="services-card">
+
+            <!-- Heading -->
+            <h1 class="services-title">Our Services</h1>
+            <p class="services-subtitle">
+                Stylish Products • Trusted Quality • Seamless Shopping
+            </p>
+
+            <!-- Services Grid -->
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-box">
+                        <i class="bi bi-collection"></i>
+                        <h5>Wide Range of Trendy Products</h5>
+                        <p>
+                            A diverse collection of jewellery, lifestyle accessories, and boys’ fashion
+                            designed to suit modern tastes and everyday needs.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-box">
+                        <i class="bi bi-shield-check"></i>
+                        <h5>Quality Assurance</h5>
+                        <p>
+                            Every product at SP Trends is carefully selected and quality-checked
+                            for durability, comfort, and long-lasting value.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-box">
+                        <i class="bi bi-currency-rupee"></i>
+                        <h5>Affordable Pricing</h5>
+                        <p>
+                            We believe great style should be accessible to everyone,
+                            offering competitive pricing without compromising quality.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-box">
+                        <i class="bi bi-lock"></i>
+                        <h5>Easy & Secure Online Shopping</h5>
+                        <p>
+                            Enjoy smooth navigation, secure payment options,
+                            and transparent order processing every time you shop.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-box">
+                        <i class="bi bi-truck"></i>
+                        <h5>Fast & Reliable Delivery</h5>
+                        <p>
+                            Timely and safe delivery ensures your favorite products
+                            reach you without delay.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-box">
+                        <i class="bi bi-headset"></i>
+                        <h5>Customer Support</h5>
+                        <p>
+                            Our dedicated support team is always available to help with
+                            product queries, order tracking, and after-sales assistance.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

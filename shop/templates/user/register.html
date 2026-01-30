@@ -1,0 +1,404 @@
+{% extends 'user/base.html' %}
+{% block content %}
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #fff4e4, #f1e7ff, #e3f4ff, #ffeada);
+    background-size: 400% 400%;
+    animation: bgFlow 12s ease infinite;
+  }
+
+  @keyframes bgFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------- CARD ---------- */
+  .register-card {
+    max-width: 700px;
+    margin: 70px auto;
+    border-radius: 18px;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+    overflow: hidden;
+    animation: slideUp 0.7s ease-out;
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- HEADER ---------- */
+  .card-header-custom {
+    background: linear-gradient(135deg, #d4a017, #8a42c1, #0dcaf0);
+    padding: 35px 25px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .card-header-custom h3 {
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  /* ---------- FLOATING LABEL INPUT ---------- */
+  .form-group {
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  .form-control {
+    padding: 14px 14px 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    background: rgba(255,255,255,0.92);
+    transition: 0.35s ease;
+  }
+
+  .form-control:focus {
+    border-color: #d4a017;
+    box-shadow: 0 0 8px rgba(212,160,23,0.4);
+  }
+
+  .form-label-floating {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    background: transparent;
+    color: #6e6e6e;
+    padding: 0 4px;
+    pointer-events: none;
+    transition: 0.25s ease;
+  }
+
+  .form-control:focus + .form-label-floating,
+  .form-control:not(:placeholder-shown) + .form-label-floating {
+    top: -10px;
+    font-size: 12px;
+    color: #8a42c1;
+    background: #fff;
+  }
+
+  /* ---------- BUTTON ---------- */
+  .btn-primary {
+     background: linear-gradient(135deg, hsl(322, 81%, 44%), #49385f);
+    border: none;
+    padding: 12px;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: 0.3s;
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+     background: linear-gradient(135deg, hsl(322, 81%, 44%), #49385f);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.2);
+  }
+
+  a.login-link {
+    color: #8a42c1;
+    font-weight: 600;
+  }
+  a.login-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Mobile */
+  @media (max-width: 576px) {
+    .register-card {
+      margin: 25px;
+    }
+  }
+
+  /* ---------- LIVE VALIDATION ---------- */
+.error-text {
+  font-size: 12px;
+  color: #dc3545;
+  margin-top: 4px;
+  display: none;
+}
+
+.success-border {
+  border-color: #28a745 !important;
+}
+
+.error-border {
+  border-color: #dc3545 !important;
+}
+
+
+  /* ---------- NEW PREMIUM HEADER ---------- */
+/* ---------- REDUCED HEIGHT PREMIUM HEADER ---------- */
+.register-header {
+    position: relative;
+    background: linear-gradient(135deg, hsl(322, 81%, 44%), #49385f);
+
+    padding: 35px 20px; /* reduced height */
+    text-align: center;
+    border-bottom-left-radius: 22px;
+    border-bottom-right-radius: 22px;
+    overflow: hidden;
+}
+
+.register-header::after {
+    content: "";
+    position: absolute;
+    bottom: -25px; /* reduced wave height */
+    left: 0;
+    width: 100%;
+    height: 70px; /* reduced size */
+    background: url('https://i.imgur.com/Cxagp9j.png') repeat-x;
+    opacity: 0.22;
+    animation: waveMove 9s linear infinite;
+}
+
+.header-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0,0,0,0.15);
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+}
+
+.display-icon {
+    font-size: 2.7rem; /* reduced size */
+    margin-bottom: 8px;
+    color: rgba(255,255,255,0.9);
+}
+
+.header-title {
+    font-weight: 800;
+    font-size: 1.7rem; /* slightly smaller */
+    margin-bottom: 3px;
+}
+
+.header-sub {
+    font-size: 0.95rem; /* reduced */
+    opacity: 0.9;
+}
+
+@keyframes waveMove {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 800px; } /* reduced motion */
+}
+
+@media (max-width: 576px) {
+    .header-title { font-size: 1.5rem; }
+    .display-icon { font-size: 2.4rem; }
+}
+
+
+</style>
+
+
+
+<!-- ---------- REGISTER CARD ---------- -->
+<div class="card register-card">
+
+  <!-- Header -->
+<div class="register-header">
+    <div class="header-overlay"></div>
+
+    <div class="header-content">
+        <i class="bi bi-person-circle display-icon"></i>
+        <h3 class="header-title">Create Your Account</h3>
+        <p class="header-sub">Join Jewellery Shop — experience premium elegance.</p>
+    </div>
+</div>
+
+
+
+  <!-- Body -->
+  <div class="card-body p-4 p-md-5">
+
+    {% if error %}
+      <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+      <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+
+    {% if form.errors %}
+<div class="alert alert-danger">
+    {{ form.errors }}
+</div>
+{% endif %}
+
+
+<form method="post">
+  {% csrf_token %}
+
+  <div class="row g-4">
+
+    <!-- Username -->
+<div class="col-md-6 form-group">
+  <input type="text" id="username" name="username" class="form-control" placeholder=" " required>
+  <label class="form-label-floating">Username</label>
+  <div class="error-text" id="usernameError"></div>
+</div>
+
+
+    <!-- Email -->
+    <div class="col-md-6 form-group">
+    <input type="email" id="email" name="email" class="form-control" placeholder=" " required>
+      <label class="form-label-floating">Email Address</label>
+      <div class="error-text" id="emailError"></div>
+
+    </div>
+
+    <!-- Mobile -->
+    <div class="col-md-6 form-group">
+<input type="text" id="mobile" name="mobile" class="form-control" placeholder=" " required>
+      <label class="form-label-floating">Mobile Number</label>
+      <div class="error-text" id="mobileError"></div>
+
+    </div>
+
+    <!-- Pincode -->
+    <div class="col-md-6 form-group">
+<input type="text" id="pincode" name="pincode" class="form-control" placeholder=" " required>
+      <label class="form-label-floating">Pincode</label>
+      <div class="error-text" id="pincodeError"></div>
+
+    </div>
+
+    <!-- Address -->
+    <div class="col-12 form-group">
+      <textarea name="address" class="form-control" rows="2" placeholder=" " required></textarea>
+      <label class="form-label-floating">Complete Address</label>
+    </div>
+
+    <!-- Password -->
+    <div class="col-md-6 form-group">
+<input type="password" id="password1" name="password1" class="form-control" placeholder=" " required>
+      <label class="form-label-floating">Password</label>
+      <div class="error-text" id="passwordError"></div>
+
+    </div>
+
+    <!-- Confirm Password -->
+    <div class="col-md-6 form-group">
+<input type="password" id="password2" name="password2" class="form-control" placeholder=" " required>
+      <label class="form-label-floating">Confirm Password</label>
+      <div class="error-text" id="confirmPasswordError"></div>
+
+    </div>
+
+  </div>
+
+  <!-- Submit Button -->
+  <div class="d-grid mt-4">
+    <button type="submit" class="btn btn-primary">Register</button>
+  </div>
+
+  <!-- Login Link -->
+  <p class="text-center mt-3 small">
+    Already have an account?
+    <a href="{% url 'shop:login' %}" class="login-link">Login here</a>
+  </p>
+
+</form>
+
+  </div>
+</div>
+
+
+<script>
+  const username = document.getElementById("username");
+  const email = document.getElementById("email");
+  const mobile = document.getElementById("mobile");
+  const pincode = document.getElementById("pincode");
+  const password1 = document.getElementById("password1");
+  const password2 = document.getElementById("password2");
+
+  function showError(input, errorId, message) {
+    input.classList.add("error-border");
+    input.classList.remove("success-border");
+    const error = document.getElementById(errorId);
+    error.innerText = message;
+    error.style.display = "block";
+  }
+
+  function showSuccess(input, errorId) {
+    input.classList.remove("error-border");
+    input.classList.add("success-border");
+    document.getElementById(errorId).style.display = "none";
+  }
+
+  // Username
+  username.addEventListener("input", () => {
+    if (username.value.length < 4) {
+      showError(username, "usernameError", "Username must be at least 4 characters");
+    } else {
+      showSuccess(username, "usernameError");
+    }
+  });
+
+  // Email
+  email.addEventListener("input", () => {
+    const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!pattern.test(email.value)) {
+      showError(email, "emailError", "Enter a valid email address");
+    } else {
+      showSuccess(email, "emailError");
+    }
+  });
+
+  // Mobile
+  mobile.addEventListener("input", () => {
+    if (!/^\d{10}$/.test(mobile.value)) {
+      showError(mobile, "mobileError", "Mobile must be 10 digits");
+    } else {
+      showSuccess(mobile, "mobileError");
+    }
+  });
+
+  // Pincode
+  pincode.addEventListener("input", () => {
+    if (!/^\d{6}$/.test(pincode.value)) {
+      showError(pincode, "pincodeError", "Pincode must be 6 digits");
+    } else {
+      showSuccess(pincode, "pincodeError");
+    }
+  });
+
+  // Password strength
+  password1.addEventListener("input", () => {
+    if (password1.value.length < 6) {
+      showError(password1, "passwordError", "Password must be at least 6 characters");
+    } else {
+      showSuccess(password1, "passwordError");
+    }
+  });
+
+  // Password match
+  password2.addEventListener("input", () => {
+    if (password2.value !== password1.value) {
+      showError(password2, "confirmPasswordError", "Passwords do not match");
+    } else {
+      showSuccess(password2, "confirmPasswordError");
+    }
+  });
+</script>
+
+
+
+{% endblock %}
